@@ -1,0 +1,92 @@
+.user-page h1 {
+  color: #3e633c;
+}
+
+.user-projects {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.user-projects li {
+  padding: 16px;
+  border: 1px solid #dce1d6;
+  border-radius: 7px;
+  background: #f5f5ef;
+  overflow-wrap: anywhere;
+}
+
+.user-projects h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.user-projects p {
+  margin-bottom: 0;
+  white-space: pre-wrap;
+}
+
+.user-projects a {
+  color: #203e30;
+  text-underline-offset: 4px;
+}
+
+.user-projects a:focus-visible {
+  outline: 2px solid #567a47;
+  outline-offset: 4px;
+}
+
+.new-project-form {
+  display: grid;
+  gap: 12px;
+}
+
+.new-project-form label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.new-project-form input,
+.new-project-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #c9d1c3;
+  border-radius: 7px;
+  background: #fffef9;
+  color: #20352b;
+  font: inherit;
+}
+
+.new-project-form textarea {
+  resize: vertical;
+}
+
+.new-project-form button {
+  justify-self: start;
+  min-height: 44px;
+  padding: 11px 20px;
+  border: 0;
+  border-radius: 7px;
+  background: #203e30;
+  color: #f5f6e9;
+  font: inherit;
+  cursor: pointer;
+}
+
+.new-project-form button:hover {
+  background: #31543f;
+}
+
+.new-project-form button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.new-project-form input:focus-visible,
+.new-project-form textarea:focus-visible,
+.new-project-form button:focus-visible {
+  outline: 2px solid #567a47;
+  outline-offset: 3px;
+}

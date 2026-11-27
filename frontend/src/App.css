@@ -1,0 +1,49 @@
+.simple-page {
+  max-width: 720px;
+  margin: 64px auto;
+  padding: 28px;
+  border: 1px solid #dce1d6;
+  border-radius: 10px;
+  background: #fffef9;
+}
+
+.simple-page h1 {
+  margin: 0 0 12px;
+  font-size: 32px;
+}
+
+.simple-page h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+}
+
+.simple-page p {
+  color: #536258;
+  line-height: 1.6;
+}
+
+.simple-page section {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #dce1d6;
+}
+
+.retry-button {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid #c9d1c3;
+  border-radius: 7px;
+  background: #f5f5ef;
+  color: #203e30;
+  font: inherit;
+  cursor: pointer;
+}
+
+.retry-button:hover {
+  background: #e7eadf;
+}
+
+.retry-button:focus-visible {
+  outline: 2px solid #567a47;
+  outline-offset: 3px;
+}

@@ -1,0 +1,70 @@
+.project-page h1 {
+  color: #203e30;
+}
+
+.project-description,
+.project-comments p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.project-comments {
+  display: grid;
+  gap: 16px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.project-comments li {
+  padding: 16px;
+  border-radius: 7px;
+  background: #f5f5ef;
+}
+
+.project-comments p {
+  margin-bottom: 0;
+}
+
+.project-comment-form {
+  display: grid;
+  gap: 12px;
+}
+
+.project-comment-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #c9d1c3;
+  border-radius: 7px;
+  resize: vertical;
+  background: #fffef9;
+  color: #20352b;
+  font: inherit;
+}
+
+.project-comment-form button {
+  justify-self: start;
+  min-height: 44px;
+  padding: 11px 20px;
+  border: 0;
+  border-radius: 7px;
+  background: #203e30;
+  color: #f5f6e9;
+  font: inherit;
+  cursor: pointer;
+}
+
+.project-comment-form button:hover {
+  background: #31543f;
+}
+
+.project-comment-form button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.project-comment-form textarea:focus-visible,
+.project-comment-form button:focus-visible {
+  outline: 2px solid #567a47;
+  outline-offset: 3px;
+}
