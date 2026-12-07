@@ -1,14 +1,18 @@
 import express from 'express';
 import cors from 'cors';
 import db from './bd.js';
+import admin from './admin.js';
+import { endSession, startSession } from './sessions.js';
 
 const app = express();
 
 app.use(cors({
     origin: "http://localhost:5173",
+    credentials: true,
 }));
 
 app.use(express.json());
+app.use('/admin', admin);
 
 app.get('/', (_, res) => {
     res.json({ message: "Backend is working!" });
@@ -66,7 +70,8 @@ app.post('/login', async (req, res) => {
             });
         }
 
-        res.json({
+        startSession(req, res, users[0].id);
+        res.set('Cache-Control', 'no-store').json({
             message: 'Login successful',
             user: users[0]
         });
@@ -79,6 +84,10 @@ app.post('/login', async (req, res) => {
     }
 });
 
+app.post('/logout', (req, res) => {
+    endSession(req, res);
+    res.status(204).end();
+});
 
 app.post('/projects', async (req, res) => {
     const { name, description, owner_id } = req.body;
@@ -183,30 +192,6 @@ app.post('/projects/:id/comments', async (req, res) => {
     } catch (error) {
         console.error(error.message);
         res.status(500).json({ message: 'Impossible de publier le commentaire' });
-    }
-});
-
-app.get('/users', async (_, res) => {
-    try {
-        const [users] = await db.query('SELECT id, name, email, role FROM users ORDER BY id');
-        res.json(users);
-    } catch (error) {
-        console.error(error.message);
-        res.status(500).json({ message: 'Impossible de récupérer les utilisateurs' });
-    }
-});
-
-app.get('/projects', async (_, res) => {
-    try {
-        const [projects] = await db.query(
-            `SELECT projects.id, projects.name, projects.description, projects.owner_id, users.name AS owner_name
-             FROM projects JOIN users ON users.id = projects.owner_id
-             ORDER BY projects.id DESC`
-        );
-        res.json(projects);
-    } catch (error) {
-        console.error(error.message);
-        res.status(500).json({ message: 'Impossible de récupérer les projets' });
     }
 });
 

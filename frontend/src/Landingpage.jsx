@@ -31,6 +31,7 @@ function Landingpage() {
     try {
       const response = await fetch(`http://localhost:3000/${form}`, {
         method: 'POST',
+        credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
         },

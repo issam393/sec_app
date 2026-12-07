@@ -22,6 +22,8 @@ const loggedIn = user !== null && Number.isInteger(user.id) && user.id > 0
 if (requiresLogin && !loggedIn) {
   sessionStorage.removeItem('user')
   window.location.replace('/')
+} else if (path === '/admin' && user.role !== 'admin') {
+  window.location.replace('/user')
 } else {
   let page = <App />
 

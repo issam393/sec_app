@@ -19,7 +19,10 @@ function Admin() {
     async function load() {
       try {
         const [users, projects] = await Promise.all(['users', 'projects'].map(async (route) => {
-          const response = await fetch(`http://localhost:3000/${route}`, { signal: controller.signal })
+          const response = await fetch(`http://localhost:3000/admin/${route}`, {
+            credentials: 'include',
+            signal: controller.signal,
+          })
           const data = await response.json()
           if (!response.ok) throw new Error(data.message || 'Chargement impossible')
           return data
