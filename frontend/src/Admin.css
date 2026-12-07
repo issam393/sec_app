@@ -1,79 +1,46 @@
-.admin-page h1 {
-  color: #203e30;
-}
+.admin-page > .admin-action { justify-self: start; }
 
-.admin-list {
+.admin-list,
+.user-projects {
   display: grid;
-  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: .85rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.admin-list li {
-  padding: 16px;
-  border: 1px solid #dce1d6;
-  border-radius: 7px;
-  background: #f5f5ef;
+.admin-list li,
+.user-projects li {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: .4rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-soft);
   overflow-wrap: anywhere;
 }
 
-.admin-list h3 {
-  margin: 0;
-  font-size: 17px;
-}
-
-.admin-list a {
-  color: #203e30;
+.admin-list a:not(.admin-action),
+.user-projects a {
+  color: var(--brand);
   text-underline-offset: 4px;
 }
 
-.admin-action {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 10px 14px;
-  border: 1px solid #c9d1c3;
-  border-radius: 7px;
-  background: #f5f5ef;
-  color: #203e30;
-  font: inherit;
-  font-size: 14px;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.admin-action:hover:not(:disabled) {
-  background: #e7eadf;
-}
-
-.admin-action:disabled {
-  opacity: .6;
-  cursor: wait;
-}
+.admin-list p,
+.user-projects p { margin: 0; }
+.admin-list small { color: var(--muted); }
+.admin-list .admin-action { margin-top: .4rem; }
 
 .admin-tools {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 20px;
+  align-items: center;
+  gap: .6rem;
+  margin: 0 0 1rem;
 }
 
-.admin-tools select {
-  max-width: 100%;
-  min-height: 44px;
-  padding: 10px;
-  border: 1px solid #c9d1c3;
-  border-radius: 7px;
-  background: #fffef9;
-  color: #20352b;
-  font: inherit;
-}
-
-.admin-action:focus-visible,
-.admin-list a:focus-visible,
-.admin-tools select:focus-visible {
-  outline: 2px solid #567a47;
-  outline-offset: 3px;
-}
+.admin-tools select { width: auto; max-width: 100%; }
+.admin-tools label { font-size: .875rem; font-weight: 650; }

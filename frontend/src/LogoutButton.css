@@ -1,65 +1,48 @@
 .logout-button,
 .butttons .logout-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: 44px;
   flex-shrink: 0;
-  padding: 11px 18px;
-  border: 1px solid #203e30;
-  border-radius: 7px;
-  background: #203e30;
-  color: #f5f6e9;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 180ms ease, transform 180ms ease;
+  padding: .55rem .85rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--brand);
+  background: var(--surface);
+  font-size: .875rem;
+  font-weight: 650;
 }
 
-.logout-button:hover {
-  background: #31543f;
-}
-
-.logout-button:active {
-  transform: translateY(1px);
-}
-
-.logout-button:focus-visible {
-  outline: 3px solid #567a47;
-  outline-offset: 4px;
-}
+.logout-button:hover:not(:disabled),
+.butttons .logout-button:hover:not(:disabled) { background: var(--brand-soft); }
+.logout-button:disabled { opacity: .6; }
 
 .page-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 16px;
-  margin-bottom: 12px;
+  gap: .85rem;
+  margin: 0 0 .75rem;
+  padding: clamp(1rem, 3vw, 1.8rem);
+  border: 1px solid #d0e5d9;
+  border-radius: var(--radius);
+  background: linear-gradient(120deg, #e2f2e9, #f4faf5);
 }
 
 .simple-page .page-header h1 {
+  flex: 1 1 14rem;
   min-width: 0;
   margin: 0;
   overflow-wrap: anywhere;
 }
 
 .connected-user {
-  max-width: 180px;
+  max-width: 12rem;
   overflow: hidden;
-  color: #536258;
-  font-size: 14px;
+  color: var(--muted);
+  font-size: .85rem;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-@media (max-width: 540px) {
-  .connected-user {
-    max-width: 100px;
-    font-size: 12px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .logout-button {
-    transition: none;
-  }
 }

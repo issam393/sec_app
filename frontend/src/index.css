@@ -1,0 +1,43 @@
+:root {
+  color-scheme: light;
+  font: 16px/1.55 "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --ink: #192e2a;
+  --muted: #526766;
+  --canvas: #edf2ef;
+  --surface: #fff;
+  --surface-soft: #f5f8f6;
+  --line: #d7e2dd;
+  --brand: #17624f;
+  --brand-hover: #0d493b;
+  --brand-soft: #e0f1e8;
+  --focus: #17755b;
+  --radius: 18px;
+  --shadow: 0 12px 32px rgb(30 58 48 / 7%);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background: linear-gradient(140deg, #f7faf7, var(--canvas) 55%);
+}
+
+#root {
+  width: min(100% - 3rem, 78rem);
+  margin-inline: auto;
+}
+
+button, input, select, textarea { font: inherit; }
+button:not(:disabled) { cursor: pointer; }
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+[hidden] { display: none !important; }
+
+@media (max-width: 36rem) {
+  #root { width: calc(100% - 1.5rem); }
+}
