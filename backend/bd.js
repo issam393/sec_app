@@ -3,7 +3,7 @@ import mysql from "mysql2/promise";
 const db = mysql.createPool({
     host: '127.0.0.1',
     port: 3306,
-    user: 'linux_app',
+    user: 'root',
     password: 'issammama',
     database: 'linux_web_app',
 });
